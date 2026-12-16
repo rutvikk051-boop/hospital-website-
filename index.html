@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthCare Plus Hospital</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #263746;
+    line-height: 1.6;
+    background: #f8fbff;
+}
+
+:root {
+    --primary: #087eaa;
+    --secondary: #12b8a6;
+    --dark: #123047;
+    --light: #eaf7fc;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    background: white;
+    box-shadow: 0 2px 12px #00000012;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 75px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.menu-btn {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--primary);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #092d46e8, #092d4660),
+    url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=85')
+    center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 80px 0;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    padding: 13px 28px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #078e81;
+    transform: translateY(-3px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: var(--dark);
+}
+
+.section-title p {
+    color: #647786;
+    margin-top: 8px;
+}
+
+/* ABOUT */
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: #617383;
+    margin-bottom: 15px;
+}
+
+/* SERVICES */
+
+.services {
+    background: var(--light);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px 24px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #0000000a;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #087eaa20;
+}
+
+.service-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #687887;
+    font-size: 14px;
+}
+
+/* DOCTORS */
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.doctor-card {
+    background: white;
+    text-align: center;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000012;
+    transition: .3s;
+}
+
+.doctor-card:hover {
+    transform: translateY(-6px);
+}
+
+.doctor-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+}
+
+.doctor-info {
+    padding: 22px;
+}
+
+.doctor-info h3 {
+    color: var(--dark);
+}
+
+.doctor-info p {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--light);
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 40px;
+}
+
+.contact-info,
+.contact-form {
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.contact-info h3,
+.contact-form h3 {
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+.contact-info p {
+    margin: 15px 0;
+    color: #536777;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ccdce5;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.contact-form textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.contact-form button {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        gap: 18px;
+        box-shadow: 0 5px 10px #00000015;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .about,
+    .contact-wrapper {
+        flex-direction: column;
+    }
+
+    .service-grid,
+    .doctor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+}
+
+@media(max-width: 500px) {
+    .service-grid,
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container navbar">
+
+    <div class="logo">
+        HealthCare<span>+</span>
+    </div>
+
+    <button class="menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#services" onclick="closeMenu()">Services</a></li>
+        <li><a href="#doctors" onclick="closeMenu()">Doctors</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+
+</div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+<div class="container">
+    <div class="hero-content">
+
+        <h1>Your Health Is Our First Priority</h1>
+
+        <p>
+            Welcome to HealthCare Plus Hospital.
+            We provide quality healthcare services
+            with experienced doctors and modern facilities.
+        </p>
+
+        <a href="#services" class="btn">Explore Services</a>
+
+    </div>
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+<div class="container about">
+
+    <div class="about-image">
+        <img
+        src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80"
+        alt="Modern hospital interior">
+    </div>
+
+    <div class="about-text">
+
+        <h2>About Our Hospital</h2>
+
+        <p>
+            HealthCare Plus Hospital is dedicated to
+            providing quality and affordable healthcare
+            to every patient.
+        </p>
+
+        <p>
+            Our hospital combines modern medical
+            technology, experienced healthcare
+            professionals and compassionate care.
+        </p>
+
+        <p>
+            Our mission is to improve lives by delivering
+            safe, reliable and patient-focused medical services.
+        </p>
+
+        <a href="#contact" class="btn">Contact Us</a>
+
+    </div>
+</div>
+</section>
+
+<!-- SERVICES SECTION -->
+
+<section class="services" id="services">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Our Medical Services</h2>
+        <p>Complete healthcare solutions under one roof.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🫀</div>
+            <h3>Cardiology</h3>
+            <p>Heart health consultations and cardiac care.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🧠</div>
+            <h3>Neurology</h3>
+            <p>Diagnosis and treatment of neurological conditions.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🦷</div>
+            <h3>Dental Care</h3>
+            <p>Complete dental checkups and oral healthcare.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚑</div>
+            <h3>Emergency Care</h3>
+            <p>Emergency medical assistance and patient care.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>General Medicine</h3>
+            <p>Regular checkups and general health consultations.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🧪</div>
+            <h3>Laboratory</h3>
+            <p>Medical testing and diagnostic laboratory services.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- DOCTORS SECTION -->
+
+<section id="doctors">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Meet Our Doctors</h2>
+        <p>Experienced professionals dedicated to your health.</p>
+    </div>
+
+    <div class="doctor-grid">
+
+        <div class="doctor-card">
+            <img
+            src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80"
+            alt="Doctor profile">
+            <div class="doctor-info">
+                <h3>Dr. Rahul Sharma</h3>
+                <p>Cardiologist</p>
+            </div>
+        </div>
+
+        <div class="doctor-card">
+            <img
+            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80"
+            alt="Doctor profile">
+            <div class="doctor-info">
+                <h3>Dr. Priya Patel</h3>
+                <p>Neurologist</p>
+            </div>
+        </div>
+
+        <div class="doctor-card">
+            <img
+            src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80"
+            alt="Doctor profile">
+            <div class="doctor-info">
+                <h3>Dr. Amit Verma</h3>
+                <p>General Physician</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact" id="contact">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We are here to help you.</p>
+    </div>
+
+    <div class="contact-wrapper">
+
+        <div class="contact-info">
+
+            <h3>Hospital Information</h3>
+
+            <p>📍 Address: 123 Wellness Avenue, Your City, India</p>
+
+            <p>📞 Phone: +91 00000 00000</p>
+
+            <p>✉ Email: info@healthcareplus.example</p>
+
+            <p>🕒 Visiting Hours: 9:00 AM – 8:00 PM</p>
+
+            <p>🚑 Emergency: Contact your local emergency service.</p>
+
+        </div>
+
+        <div class="contact-form">
+
+            <h3>Send Us a Message</h3>
+
+            <form id="contactForm">
+
+                <input type="text"
+                    placeholder="Your Name"
+                    aria-label="Your Name"
+                    required>
+
+                <input type="email"
+                    placeholder="Your Email"
+                    aria-label="Your Email"
+                    required>
+
+                <textarea
+                    placeholder="Your Message"
+                    aria-label="Your Message"
+                    required></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+
+                <p id="formMessage" role="status"
+                    aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 HealthCare Plus Hospital.
+        All Rights Reserved.
+    </p>
+    <p>Designed with care for a healthier tomorrow.</p>
+</footer>
+
+<script>
+
+function toggleMenu() {
+    const menu = document.getElementById("navLinks");
+    const button = document.querySelector(".menu-btn");
+
+    menu.classList.toggle("active");
+
+    button.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("active")
+    );
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+    document.querySelector(".menu-btn")
+        .setAttribute("aria-expanded", "false");
+}
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+        "Thank you! This demo form is not connected to a hospital.";
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
